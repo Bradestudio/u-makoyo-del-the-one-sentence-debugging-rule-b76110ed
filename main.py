@@ -22,7 +22,8 @@ def main():
         raise SystemExit("entry must be a single line")
     if line.count(".") != 1 or not line.endswith("."):
         raise SystemExit("entry must be exactly one sentence")
-    if not 1 <= len(line) <= 200:
+    MAX_LEN = 200  # bounty cap: entry must be 1-200 characters
+    if not 1 <= len(line) <= MAX_LEN:
         raise SystemExit("entry must be 1-200 characters")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
